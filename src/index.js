@@ -59,6 +59,8 @@ function setBusy(busy) {
   submitButton.disabled = busy;
   submitButton.textContent = busy ? "Cooking…" : "Generate recipe";
   recipeElement.setAttribute("aria-busy", String(busy));
+  // Lights the stove, rattles the lid and drops ingredients into the pot
+  document.body.classList.toggle("cooking", busy);
 }
 
 function stopTyping() {
