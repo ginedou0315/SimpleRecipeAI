@@ -93,7 +93,14 @@ function showRecipe(html) {
   typewriter.typeString(html).callFunction(done).start();
 }
 
+// The service now and then answers "OK" with an empty recipe, and the same
+// request usually works a moment later, so one empty answer is retried.
 async function requestRecipe(options) {
+  const answer = await requestOnce(options);
+  return answer || requestOnce(options, true);
+}
+
+async function requestOnce(options, isRetry = false) {
   const params = new URLSearchParams({
     prompt: buildPrompt(options),
     context: CONTEXT,
@@ -105,8 +112,8 @@ async function requestRecipe(options) {
     const response = await fetch(`${API_URL}?${params}`, { signal: controller.signal });
     if (!response.ok) throw new Error(`The recipe service answered with status ${response.status}.`);
     const data = await response.json();
-    if (!data.answer) throw new Error("The recipe service sent an empty answer.");
-    return data.answer;
+    if (!data.answer && isRetry) throw new Error("The recipe service sent an empty answer.");
+    return data.answer || "";
   } finally {
     clearTimeout(timer);
   }
