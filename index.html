@@ -2,59 +2,106 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=, initial-scale=1.0" />
-    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ginny's AI Recipe Generator</title>
+    <meta
+      name="description"
+      content="Type the ingredients you have and get a simple, tasty recipe written by AI, in English, German, French or Italian."
+    />
+    <meta name="theme-color" content="#3b1e54" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👩‍🍳</text></svg>"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&family=Dancing+Script:wght@400..700&family=Delius&family=Indie+Flower&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Lexend:wght@100..900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&family=Source+Code+Pro:ital,wght@1,300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="src/style.css" />
-    <title>Ginny's Recipe Generator</title>
   </head>
   <body>
     <div class="container">
       <header>
         <h1>Ginny's AI Simple Recipe Generator</h1>
+        <p class="tagline">Tell me what's in your kitchen and I'll suggest a recipe.</p>
       </header>
       <main>
-        <div class="form_container">
+        <section class="form_container" aria-label="Recipe request">
           <form id="recipe_generator">
-            <input
-              type="text"
-              placeholder="Enter your ingredients or search for Recipes..."
-              autofocus
-              required
-              autocomplete="off"
-              class="input_element"
-              id="user_instruction"
-            />
-            <input type="submit" class="submit_button" />
+            <label for="user_instruction" class="visually_hidden">Ingredients or dish</label>
+            <div class="search_row">
+              <input
+                type="text"
+                placeholder="Enter your ingredients or a dish…"
+                autofocus
+                required
+                maxlength="200"
+                autocomplete="off"
+                class="input_element"
+                id="user_instruction"
+                aria-describedby="hint"
+              />
+              <button type="submit" class="submit_button" id="submit_button">Generate recipe</button>
+            </div>
+            <div class="options">
+              <label>
+                Servings
+                <select id="servings">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                </select>
+              </label>
+              <label>
+                Diet
+                <select id="diet">
+                  <option value="">No preference</option>
+                  <option value="vegetarian">Vegetarian</option>
+                  <option value="vegan">Vegan</option>
+                  <option value="gluten-free">Gluten-free</option>
+                  <option value="dairy-free">Dairy-free</option>
+                </select>
+              </label>
+              <label>
+                Language
+                <select id="language">
+                  <option value="English">English</option>
+                  <option value="German">Deutsch</option>
+                  <option value="French">Français</option>
+                  <option value="Italian">Italiano</option>
+                </select>
+              </label>
+            </div>
           </form>
-          <div class="hint">i.e. Chicken, Truffle, Ginger, Butter Cookies</div>
-        </div>
+          <div class="hint" id="hint">
+            <span>Try:</span>
+            <button type="button" class="example" data-example="Chicken and ginger">Chicken and ginger</button>
+            <button type="button" class="example" data-example="Truffle pasta">Truffle pasta</button>
+            <button type="button" class="example" data-example="Butter cookies">Butter cookies</button>
+          </div>
+        </section>
 
-        <div class="recipe hidden" id="recipe"></div>
+        <section class="recipe hidden" id="recipe" aria-live="polite"></section>
+        <div class="recipe_actions hidden" id="recipe_actions">
+          <button type="button" id="copy_button">Copy recipe</button>
+          <button type="button" id="print_button">Print</button>
+        </div>
       </main>
       <footer>
         This AI project is coded by
-        <a href="https://github.com/ginedou0315" target="_blank"
-          >Ginelle Doubek</a
-        >
-        and is
-        <a
-          href="https://github.com/ginedou0315/recipe-generator"
-          target="_blank"
-          >open-sourced on GitHub</a
-        >
-        and is hosted in
-        <a href="https://ginnysrecipegenerator.netlify.app/" target="_blank"
-          >Netlify</a
-        >
+        <a href="https://github.com/ginedou0315" target="_blank" rel="noopener">Ginelle Doubek</a>,
+        is
+        <a href="https://github.com/ginedou0315/SimpleRecipeAI" target="_blank" rel="noopener">open-sourced on GitHub</a>
+        and is hosted on
+        <a href="https://ginnysrecipegenerator.netlify.app/" target="_blank" rel="noopener">Netlify</a>.
+        Recipes are written by AI; check allergens and cooking times yourself.
       </footer>
     </div>
+    <script src="src/vendor/typewriter-effect-3.3.0.js"></script>
+    <script src="src/vendor/dompurify-3.5.1.min.js"></script>
     <script src="src/index.js"></script>
   </body>
 </html>

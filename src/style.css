@@ -1,90 +1,281 @@
+:root {
+  --plum: #3b1e54;
+  --lavender: #a990e4;
+  --butter: #fdffab;
+  --olive: #5f6427;
+  --paper: #fffdf5;
+  --ink: #1f1a14;
+  --glow: 0 4px 30px rgba(214, 109, 214, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--plum);
+}
+
 body {
-  background-color: #3b1e54;
-  font-family: "Merriweather", serif;
-  color: #fdffab;
-  background-image: url("https://images.pexels.com/photos/4033005/pexels-photo-4033005.jpeg");
-  background-size: 100%;
-  background-repeat: cover;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Merriweather", Georgia, serif;
+  color: var(--butter);
 }
+
+/* Soft glow that stays behind the page on every device (iPhones ignore background-attachment: fixed) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at 15% 10%, rgba(149, 117, 222, 0.45), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(214, 109, 214, 0.3), transparent 40%);
+}
+
 a {
-  color: #dadb9f;
+  color: #e9eab8;
 }
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+}
+
+.visually_hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .container {
-  margin: 100px auto;
+  margin: clamp(24px, 8vh, 100px) auto;
   max-width: 800px;
+  padding: 0 16px;
 }
-h1 {
-  color: rgba(227, 228, 28, 1);
-  font-weight: 800;
-  font-size: 34px;
-  text-align: center;
-}
+
 header {
   margin-bottom: 30px;
+  text-align: center;
 }
+
+h1 {
+  margin: 0 0 8px;
+  color: #e3e41c;
+  font-weight: 700;
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.25;
+}
+
+.tagline {
+  margin: 0;
+  opacity: 0.9;
+}
+
 .form_container {
-  padding: 15px 20px;
-  background-color: #9575de;
-  border-radius: 10px;
+  padding: 18px 20px;
+  background-color: var(--lavender);
+  border-radius: 12px;
   margin-bottom: 30px;
-  box-shadow: 0px 4px 30px 0px rgb(214, 109, 214);
+  box-shadow: var(--glow);
+  color: var(--plum);
 }
-form {
+
+.search_row {
   display: flex;
+  gap: 10px;
 }
-.hint {
-  line-height: 1.5;
-  margin-top: 5px;
-  font-size: 12px;
-  opacity: 0.6;
-}
+
 .input_element {
-  padding: 16px;
-  border: 1px solid #3b1e54;
-  width: 80%;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--plum);
   font-size: 16px;
   border-radius: 20px;
-  line-height: 20px;
-  color: #3b1e54;
+  color: var(--plum);
 }
+
 .submit_button {
-  margin-left: 10px;
-  background: #808836;
-  color: #3b1e54;
+  flex: none;
+  background: var(--olive);
+  color: #fff;
   border: none;
-  width: 150px;
   font-size: 16px;
   border-radius: 50px;
-  padding: 14px 24px;
+  padding: 14px 22px;
+  cursor: pointer;
 }
+
+.submit_button:hover {
+  background: #4a4e1e;
+}
+
+.submit_button:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.options select {
+  margin-left: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--plum);
+  border-radius: 8px;
+  color: var(--plum);
+  background: #fff;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.example {
+  padding: 4px 12px;
+  border: 1px solid var(--plum);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--plum);
+  cursor: pointer;
+}
+
+.example:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Recipe card on graph paper, drawn with CSS instead of a borrowed photo */
 .recipe {
   font-size: 16px;
-  background-image: url("https://media.istockphoto.com/id/1902778637/photo/vintage-graph-paper-background.jpg?s=612x612&w=0&k=20&c=BM-K5pUZh8yGhx34YAKs8IlDix22LEF7F-TOJNnAgTU=");
-  color: #141411;
-  padding: 20px;
-  line-height: 2;
-  border-left: 3px solid rgb(36, 23, 65);
-  box-shadow: 0px 4px 30px 0px rgb(214, 109, 214);
+  line-height: 1.8;
+  color: var(--ink);
+  padding: 24px 28px;
+  border-left: 4px solid var(--plum);
+  border-radius: 6px;
+  box-shadow: var(--glow);
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(59, 30, 84, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 30, 84, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  overflow-wrap: anywhere;
 }
+
+.recipe h2 {
+  margin-top: 0;
+  color: var(--plum);
+  line-height: 1.3;
+}
+
+.recipe h3 {
+  color: var(--plum);
+  margin-bottom: 4px;
+}
+
+.recipe .signature {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: #6b2fa0;
+}
+
+.recipe .error {
+  color: #8a1c1c;
+}
+
+.recipe_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.recipe_actions button {
+  padding: 8px 18px;
+  border: 1px solid var(--butter);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--butter);
+  cursor: pointer;
+}
+
+.recipe_actions button:hover {
+  background: rgba(253, 255, 171, 0.15);
+}
+
 .hidden {
   display: none;
 }
+
 footer {
   text-align: center;
   margin-top: 30px;
-  background-color: #3b1e54;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .generating {
   animation: blink-animation 1s steps(5, start) infinite;
 }
+
 @keyframes blink-animation {
   to {
     visibility: hidden;
   }
 }
-@-webkit-keyframes blink-animation {
-  to {
-    visibility: hidden;
+
+@media (max-width: 520px) {
+  .search_row {
+    flex-direction: column;
+  }
+  .form_container,
+  .recipe {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .generating {
+    animation: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+  body::before {
+    display: none;
+  }
+  header,
+  .form_container,
+  .recipe_actions,
+  footer {
+    display: none;
+  }
+  .recipe {
+    box-shadow: none;
+    border: none;
+    background: none;
+    padding: 0;
   }
 }
