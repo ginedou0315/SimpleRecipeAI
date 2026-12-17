@@ -1,90 +1,619 @@
+:root {
+  --plum: #3b1e54;
+  --lavender: #a990e4;
+  --butter: #fdffab;
+  --olive: #5f6427;
+  --paper: #fffdf5;
+  --ink: #1f1a14;
+  --glow: 0 4px 30px rgba(214, 109, 214, 0.55);
+  --wood: #e2bd8a;
+  --wood-dark: #a8703d;
+  --steel: #d7dae3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--plum);
+}
+
 body {
-  background-color: #3b1e54;
-  font-family: "Merriweather", serif;
-  color: #fdffab;
-  background-image: url("https://images.pexels.com/photos/4033005/pexels-photo-4033005.jpeg");
-  background-size: 100%;
-  background-repeat: cover;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Merriweather", Georgia, serif;
+  color: var(--butter);
 }
+
+/* Soft glow that stays behind the page on every device (iPhones ignore background-attachment: fixed) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at 15% 10%, rgba(149, 117, 222, 0.45), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(214, 109, 214, 0.3), transparent 40%),
+    /* kitchen wall tiles */
+    linear-gradient(rgba(255, 255, 255, 0.06) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 2px, transparent 2px);
+  background-size: auto, auto, 56px 56px, 56px 56px;
+}
+
 a {
-  color: #dadb9f;
+  color: #e9eab8;
 }
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+}
+
+.visually_hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .container {
-  margin: 100px auto;
+  margin: 0 auto clamp(24px, 8vh, 100px);
   max-width: 800px;
+  padding: 0 16px;
 }
-h1 {
-  color: rgba(227, 228, 28, 1);
-  font-weight: 800;
-  font-size: 34px;
+
+header {
+  margin-bottom: 24px;
   text-align: center;
 }
-header {
-  margin-bottom: 30px;
+
+/* ---------- Kitchen illustrations ---------- */
+
+.utensil_rail {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 6px;
 }
+
+.rail,
+.rail_bracket {
+  fill: #b7bbc8;
+}
+
+.hook {
+  fill: none;
+  stroke: #b7bbc8;
+  stroke-width: 3;
+}
+
+.metal {
+  fill: var(--steel);
+}
+
+.metal_handle,
+.wire {
+  stroke: var(--steel);
+  stroke-width: 6;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.wire {
+  stroke-width: 3;
+}
+
+.slot {
+  stroke: #9a9fae;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.wood,
+.handle_wood {
+  fill: var(--wood);
+}
+
+.wood_handle {
+  stroke: var(--wood);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.handle_plum {
+  fill: #6b2fa0;
+}
+
+.handle_dark,
+.pan {
+  fill: #2c2733;
+}
+
+.pan_inside {
+  fill: #3d3746;
+}
+
+/* Each utensil sways gently on its hook */
+.tool {
+  transform-box: view-box;
+  animation: sway 3.4s ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.stove {
+  display: block;
+  width: min(300px, 80%);
+  height: auto;
+  margin: 18px auto 0;
+  overflow: visible;
+}
+
+.pot {
+  fill: var(--lavender);
+}
+
+.pot_band {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.pot_handle {
+  fill: #6b2fa0;
+}
+
+.lid_top {
+  fill: var(--steel);
+}
+
+.lid_knob {
+  fill: #6b2fa0;
+}
+
+.lid {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.grate {
+  fill: #2c2733;
+}
+
+.counter {
+  fill: var(--wood);
+}
+
+.counter_edge {
+  fill: var(--wood-dark);
+}
+
+.tomato {
+  fill: #e0463c;
+}
+
+.carrot {
+  fill: #f08a2c;
+}
+
+.herb {
+  fill: #5ea34a;
+}
+
+.carrot_leaf {
+  stroke: #5ea34a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* Steam rises slowly all the time */
+.steam path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: steam 3s ease-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+/* A small blue flame while idle */
+.flames path {
+  fill: #7fb2ff;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: scale(0.45);
+  transition: transform 0.4s, fill 0.4s;
+}
+
+.drops {
+  opacity: 0;
+}
+
+/* ---------- While a recipe is cooking ---------- */
+
+.cooking .flames path {
+  fill: #ffa630;
+  transform: scale(1);
+  animation: flicker 0.35s ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(0.9, 0.85);
+    fill: #ffa630;
+  }
+  to {
+    transform: scale(1.1, 1.15);
+    fill: #ffd24a;
+  }
+}
+
+.cooking .lid {
+  animation: rattle 0.6s ease-in-out infinite;
+}
+
+@keyframes rattle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+  75% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+.cooking .steam path {
+  stroke-width: 7;
+  animation-duration: 1.3s;
+}
+
+.cooking .tool {
+  animation-duration: 1.1s;
+}
+
+/* Ingredients drop into the pot */
+.cooking .drops {
+  opacity: 1;
+}
+
+.cooking .drop {
+  opacity: 0;
+  animation: drop 1.5s ease-in infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(66px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(74px);
+  }
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: #e3e41c;
+  font-weight: 700;
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.25;
+}
+
+.tagline {
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* The form is a wooden cutting board with a hanging hole */
 .form_container {
-  padding: 15px 20px;
-  background-color: #9575de;
-  border-radius: 10px;
+  position: relative;
+  padding: 40px 22px 20px;
+  border-radius: 22px;
   margin-bottom: 30px;
-  box-shadow: 0px 4px 30px 0px rgb(214, 109, 214);
+  color: var(--plum);
+  background-color: var(--wood);
+  background-image: repeating-linear-gradient(
+    176deg,
+    rgba(120, 72, 30, 0.08) 0 2px,
+    transparent 2px 19px
+  ),
+  repeating-linear-gradient(183deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 31px);
+  border-bottom: 8px solid var(--wood-dark);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
-form {
+
+.form_container::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 46px;
+  height: 14px;
+  margin-left: -23px;
+  border-radius: 999px;
+  background: var(--plum);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.form_container :focus-visible {
+  outline-color: var(--plum);
+}
+
+.search_row {
   display: flex;
+  gap: 10px;
 }
-.hint {
-  line-height: 1.5;
-  margin-top: 5px;
-  font-size: 12px;
-  opacity: 0.6;
-}
+
 .input_element {
-  padding: 16px;
-  border: 1px solid #3b1e54;
-  width: 80%;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--plum);
   font-size: 16px;
   border-radius: 20px;
-  line-height: 20px;
-  color: #3b1e54;
+  color: var(--plum);
 }
+
 .submit_button {
-  margin-left: 10px;
-  background: #808836;
-  color: #3b1e54;
+  flex: none;
+  background: var(--olive);
+  color: #fff;
   border: none;
-  width: 150px;
   font-size: 16px;
   border-radius: 50px;
-  padding: 14px 24px;
+  padding: 14px 22px;
+  cursor: pointer;
 }
+
+.submit_button:hover {
+  background: #4a4e1e;
+  transform: translateY(-1px);
+}
+
+.submit_button {
+  transition: transform 0.15s, background 0.15s;
+}
+
+.submit_button:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.options select {
+  margin-left: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--plum);
+  border-radius: 8px;
+  color: var(--plum);
+  background: #fff;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.example {
+  padding: 4px 12px;
+  border: 1px solid var(--plum);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--plum);
+  cursor: pointer;
+}
+
+.example:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* Recipe card on graph paper with a checked tablecloth strip on top */
 .recipe {
+  position: relative;
+  animation: serve 0.5s ease-out;
   font-size: 16px;
-  background-image: url("https://media.istockphoto.com/id/1902778637/photo/vintage-graph-paper-background.jpg?s=612x612&w=0&k=20&c=BM-K5pUZh8yGhx34YAKs8IlDix22LEF7F-TOJNnAgTU=");
-  color: #141411;
-  padding: 20px;
-  line-height: 2;
-  border-left: 3px solid rgb(36, 23, 65);
-  box-shadow: 0px 4px 30px 0px rgb(214, 109, 214);
+  line-height: 1.8;
+  color: var(--ink);
+  padding: 40px 28px 24px;
+  border-left: 4px solid var(--plum);
+  border-radius: 6px;
+  box-shadow: var(--glow);
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(59, 30, 84, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 30, 84, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  overflow-wrap: anywhere;
 }
+
+.recipe::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  border-radius: 6px 6px 0 0;
+  background-color: #fff;
+  background-image: linear-gradient(90deg, rgba(107, 47, 160, 0.55) 50%, transparent 50%),
+    linear-gradient(rgba(107, 47, 160, 0.55) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+
+@keyframes serve {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.recipe h2 {
+  margin-top: 0;
+  color: var(--plum);
+  line-height: 1.3;
+}
+
+.recipe h3 {
+  color: var(--plum);
+  margin-bottom: 4px;
+}
+
+.recipe .signature {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: #6b2fa0;
+}
+
+.recipe .error {
+  color: #8a1c1c;
+}
+
+.recipe_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.recipe_actions button {
+  padding: 8px 18px;
+  border: 1px solid var(--butter);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--butter);
+  cursor: pointer;
+}
+
+.recipe_actions button:hover {
+  background: rgba(253, 255, 171, 0.15);
+}
+
 .hidden {
   display: none;
 }
+
 footer {
   text-align: center;
   margin-top: 30px;
-  background-color: #3b1e54;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .generating {
-  animation: blink-animation 1s steps(5, start) infinite;
+  animation: pulse 1.4s ease-in-out infinite;
 }
-@keyframes blink-animation {
-  to {
-    visibility: hidden;
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
   }
 }
-@-webkit-keyframes blink-animation {
-  to {
-    visibility: hidden;
+
+@media (max-width: 520px) {
+  .search_row {
+    flex-direction: column;
+  }
+  .form_container {
+    padding: 36px 16px 16px;
+  }
+  .recipe {
+    padding: 34px 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  .cooking .lid,
+  .cooking .drop,
+  .cooking .flames path {
+    animation: none !important;
+    transition: none !important;
+  }
+  .steam path {
+    opacity: 0.4;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+  body::before {
+    display: none;
+  }
+  header,
+  .recipe::before,
+  .form_container,
+  .recipe_actions,
+  footer {
+    display: none;
+  }
+  .recipe {
+    box-shadow: none;
+    border: none;
+    background: none;
+    padding: 0;
   }
 }
