@@ -10,6 +10,9 @@ Live site: https://ginnysrecipegenerator.netlify.app/
 - Choose servings (1, 2, 4 or 6), a diet (vegetarian, vegan, gluten-free, dairy-free) and the language (English, Deutsch, Français, Italiano)
 - One-click examples to try it out
 - Copy the recipe or print it on a clean page
+- Save favourite recipes and open them again later (kept on the visitor's device, no account needed)
+- Shopping list built from the ingredients of one or more recipes, with tick boxes for the shop
+- Share a recipe or the shopping list on WhatsApp
 - Works on phones, with the keyboard and with screen readers; respects "reduce motion"
 - Friendly messages when the AI service is slow or unreachable
 
@@ -38,7 +41,8 @@ Netlify publishes the repository folder as it is: no build command, publish dire
 
 ## Notes and next steps
 
-- **API key.** The SheCodes key in `src/index.js` can be read by anyone who opens the page, as in every browser-only app. To hide it, move the request into a Netlify Function and keep the key in Netlify's environment variables. The key is also in this repository's history, so ask SheCodes for a new key when you make that change.
+- **API key.** The free SheCodes key in `src/index.js` can be read by anyone who opens the page, as in every browser-only app. If it is ever misused or stops working, ask SheCodes for a new free key and replace it there.
+- Favourites and the shopping list are stored in the browser's `localStorage`: they stay on that phone or computer and are lost if the visitor clears their browser data.
 - `images/Reciped Booklet.jpg` is not used by the page. Check its licence before using it.
 - Recipes are written by AI: check allergens, temperatures and cooking times.
 
