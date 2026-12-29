@@ -2,7 +2,7 @@
 
 Type the ingredients you have (or a dish you fancy) and Chef AI writes a simple, tasty recipe for you.
 
-Live site: https://ginnysrecipegenerator.netlify.app/
+Live site: https://simplerecipeai.netlify.app/
 
 ## Features
 
