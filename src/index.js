@@ -27,7 +27,7 @@ const shoppingWhatsapp = document.querySelector("#shopping_whatsapp");
 const favouritesSection = document.querySelector("#favourites");
 const favouriteList = document.querySelector("#favourite_list");
 
-const APP_URL = "https://ginnysrecipegenerator.netlify.app/";
+const APP_URL = "https://simplerecipeai.netlify.app/";
 const FAVOURITES_KEY = "recipe.favourites";
 const SHOPPING_KEY = "recipe.shoppingList";
 const MAX_FAVOURITES = 50;
