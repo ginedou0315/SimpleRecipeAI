@@ -168,9 +168,30 @@
 
         <section class="recipe hidden" id="recipe" aria-live="polite"></section>
         <div class="recipe_actions hidden" id="recipe_actions">
+          <button type="button" id="save_button" aria-pressed="false">♡ Save</button>
+          <button type="button" id="shopping_button">🛒 Add to shopping list</button>
+          <a id="whatsapp_button" class="action_link" href="https://wa.me/" target="_blank" rel="noopener">Share on WhatsApp</a>
           <button type="button" id="copy_button">Copy recipe</button>
           <button type="button" id="print_button">Print</button>
         </div>
+        <p class="action_status" id="action_status" role="status"></p>
+
+        <section class="panel shopping hidden" id="shopping" aria-labelledby="shopping_title">
+          <h2 id="shopping_title">🛒 Shopping list</h2>
+          <p class="panel_note">Tick things off in the shop. The list stays on this device.</p>
+          <ul class="shopping_items" id="shopping_items"></ul>
+          <div class="panel_actions">
+            <a id="shopping_whatsapp" class="action_link" href="https://wa.me/" target="_blank" rel="noopener">Send list on WhatsApp</a>
+            <button type="button" id="shopping_remove_ticked">Remove ticked</button>
+            <button type="button" id="shopping_clear">Clear list</button>
+          </div>
+        </section>
+
+        <section class="panel favourites hidden" id="favourites" aria-labelledby="favourites_title">
+          <h2 id="favourites_title">♥ My favourite recipes</h2>
+          <p class="panel_note">Saved on this device only.</p>
+          <ul class="favourite_list" id="favourite_list"></ul>
+        </section>
       </main>
       <footer>
         This AI project is coded by

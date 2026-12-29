@@ -528,19 +528,189 @@ h1 {
   color: #8a1c1c;
 }
 
-.recipe_actions {
+[hidden] {
+  display: none !important;
+}
+
+.recipe_actions,
+.panel_actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
 }
 
-.recipe_actions button {
+.recipe_actions button,
+.recipe_actions .action_link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  text-decoration: none;
   padding: 8px 18px;
   border: 1px solid var(--butter);
   border-radius: 999px;
   background: transparent;
   color: var(--butter);
   cursor: pointer;
+}
+
+.recipe_actions .action_link,
+.panel_actions .action_link {
+  background: #17713d;
+  border-color: #17713d;
+  color: #fff;
+}
+
+.recipe_actions .action_link:hover {
+  background: #115a30;
+}
+
+#save_button[aria-pressed="true"] {
+  background: var(--butter);
+  color: var(--plum);
+}
+
+.action_status {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+/* ---------- Shopping list: a lined notepad ---------- */
+
+.panel {
+  margin-top: 24px;
+  padding: 22px 24px;
+  border-radius: 8px;
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  animation: serve 0.4s ease-out;
+}
+
+.panel h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  color: var(--plum);
+}
+
+.panel_note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #5a4a6b;
+}
+
+.shopping {
+  background-color: #fffbe6;
+  background-image: linear-gradient(transparent 31px, rgba(59, 30, 84, 0.15) 31px);
+  background-size: 100% 32px;
+  border-top: 10px solid #e0463c;
+}
+
+.shopping_items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shopping_items label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.shopping_items input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--olive);
+}
+
+.shopping_items input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.panel_actions button,
+.panel_actions .action_link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--plum);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--plum);
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.panel_actions .action_link {
+  border-color: #17713d;
+  background: #17713d;
+  color: #fff;
+}
+
+/* ---------- Favourites: a recipe box ---------- */
+
+.favourites {
+  background: var(--lavender);
+  color: var(--plum);
+}
+
+.favourites .panel_note {
+  color: var(--plum);
+}
+
+.favourite_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favourite_list li {
+  display: flex;
+  align-items: stretch;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.favourite_open,
+.favourite_remove {
+  border: none;
+  background: none;
+  color: var(--plum);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.favourite_open {
+  padding: 8px 6px 8px 14px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.favourite_open::before {
+  content: "♥ ";
+  color: #c2185b;
+}
+
+.favourite_remove {
+  padding: 0 12px;
+  border-left: 1px solid rgba(59, 30, 84, 0.15);
+}
+
+.favourite_open:hover,
+.favourite_remove:hover {
+  background: rgba(169, 144, 228, 0.25);
 }
 
 .recipe_actions button:hover {
@@ -605,6 +775,8 @@ footer {
   }
   header,
   .recipe::before,
+  .action_status,
+  .panel,
   .form_container,
   .recipe_actions,
   footer {

@@ -17,6 +17,20 @@ const recipeElement = document.querySelector("#recipe");
 const actionsElement = document.querySelector("#recipe_actions");
 const copyButton = document.querySelector("#copy_button");
 const printButton = document.querySelector("#print_button");
+const saveButton = document.querySelector("#save_button");
+const shoppingButton = document.querySelector("#shopping_button");
+const whatsappButton = document.querySelector("#whatsapp_button");
+const statusElement = document.querySelector("#action_status");
+const shoppingSection = document.querySelector("#shopping");
+const shoppingItems = document.querySelector("#shopping_items");
+const shoppingWhatsapp = document.querySelector("#shopping_whatsapp");
+const favouritesSection = document.querySelector("#favourites");
+const favouriteList = document.querySelector("#favourite_list");
+
+const APP_URL = "https://ginnysrecipegenerator.netlify.app/";
+const FAVOURITES_KEY = "recipe.favourites";
+const SHOPPING_KEY = "recipe.shoppingList";
+const MAX_FAVOURITES = 50;
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let typewriter = null;
@@ -83,7 +97,7 @@ function showRecipe(html) {
   stopTyping();
   recipeElement.replaceChildren();
   const done = () => {
-    actionsElement.classList.remove("hidden");
+    showActions();
     setBusy(false);
   };
   if (reduceMotion) {
@@ -158,6 +172,194 @@ async function generateRecipe(event) {
   }
 }
 
+// ---------- Reading the recipe on the page ----------
+
+function recipeTitle() {
+  const heading = recipeElement.querySelector("h2");
+  return heading ? heading.textContent.trim() : "";
+}
+
+// The ingredients are the list after the "Ingredients" heading (in any language),
+// which is the first bullet list in the recipe.
+function recipeIngredients() {
+  const list = recipeElement.querySelector("ul");
+  return list ? [...list.querySelectorAll("li")].map((li) => li.textContent.trim()).filter(Boolean) : [];
+}
+
+// Plain text with WhatsApp formatting (*bold*), for sharing
+function recipeAsText() {
+  const lines = [];
+  for (const element of recipeElement.children) {
+    const text = element.textContent.trim();
+    if (!text) continue;
+    if (element.tagName === "H2") lines.push(`*${text}*`);
+    else if (element.tagName === "H3") lines.push("", `*${text}*`);
+    else if (element.tagName === "UL") element.querySelectorAll("li").forEach((li) => lines.push(`• ${li.textContent.trim()}`));
+    else if (element.tagName === "OL")
+      element.querySelectorAll("li").forEach((li, index) => lines.push(`${index + 1}. ${li.textContent.trim()}`));
+    else lines.push(text);
+  }
+  return lines.join("\n");
+}
+
+function whatsappLink(text) {
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+function announce(text) {
+  statusElement.textContent = text;
+  clearTimeout(announce.timer);
+  announce.timer = setTimeout(() => (statusElement.textContent = ""), 3000);
+}
+
+// Save, shopping list and sharing only make sense for a real recipe,
+// not for the short "please ask about food" answer.
+function showActions() {
+  const isRecipe = Boolean(recipeTitle()) && recipeIngredients().length > 0;
+  saveButton.hidden = !isRecipe;
+  shoppingButton.hidden = !isRecipe;
+  whatsappButton.hidden = !isRecipe;
+  if (isRecipe) {
+    whatsappButton.href = whatsappLink(`${recipeAsText()}\n\nMade with Ginny's AI Recipe Generator: ${APP_URL}`);
+    updateSaveButton();
+  }
+  actionsElement.classList.remove("hidden");
+}
+
+// ---------- Storage on this device ----------
+
+// localStorage can be missing or full (e.g. private browsing), so never let it break the app
+function load(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+function store(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    announce("Sorry, this browser doesn't let the page save anything.");
+    return false;
+  }
+}
+
+// ---------- Favourites ----------
+
+function findFavourite(title) {
+  return load(FAVOURITES_KEY).find((favourite) => favourite.title === title);
+}
+
+function updateSaveButton() {
+  const saved = Boolean(findFavourite(recipeTitle()));
+  saveButton.textContent = saved ? "♥ Saved" : "♡ Save";
+  saveButton.setAttribute("aria-pressed", String(saved));
+}
+
+function toggleFavourite() {
+  const title = recipeTitle();
+  let favourites = load(FAVOURITES_KEY);
+  if (findFavourite(title)) {
+    favourites = favourites.filter((favourite) => favourite.title !== title);
+    announce(`Removed "${title}" from your favourites.`);
+  } else {
+    favourites.unshift({ title, html: recipeElement.innerHTML, savedAt: new Date().toISOString() });
+    favourites = favourites.slice(0, MAX_FAVOURITES);
+    announce(`Saved "${title}" to your favourites.`);
+  }
+  if (store(FAVOURITES_KEY, favourites)) {
+    updateSaveButton();
+    renderFavourites();
+  }
+}
+
+function openFavourite(title) {
+  const favourite = findFavourite(title);
+  if (!favourite) return;
+  currentRequest = null;
+  stopTyping();
+  setBusy(false);
+  recipeElement.classList.remove("hidden");
+  // Saved HTML is cleaned again, in case it was changed on the device
+  recipeElement.innerHTML = cleanRecipeHtml(favourite.html);
+  showActions();
+  recipeElement.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+
+function removeFavourite(title) {
+  store(FAVOURITES_KEY, load(FAVOURITES_KEY).filter((favourite) => favourite.title !== title));
+  renderFavourites();
+  if (recipeTitle() === title) updateSaveButton();
+}
+
+function renderFavourites() {
+  const favourites = load(FAVOURITES_KEY);
+  favouritesSection.classList.toggle("hidden", favourites.length === 0);
+  favouriteList.replaceChildren(
+    ...favourites.map(({ title }) => {
+      const item = document.createElement("li");
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "favourite_open";
+      open.textContent = title;
+      open.addEventListener("click", () => openFavourite(title));
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "favourite_remove";
+      remove.textContent = "✕";
+      remove.setAttribute("aria-label", `Remove ${title} from favourites`);
+      remove.addEventListener("click", () => removeFavourite(title));
+      item.append(open, remove);
+      return item;
+    }),
+  );
+}
+
+// ---------- Shopping list ----------
+
+function addToShoppingList() {
+  const list = load(SHOPPING_KEY);
+  const known = new Set(list.map((item) => item.text.toLowerCase()));
+  const fresh = recipeIngredients().filter((text) => !known.has(text.toLowerCase()));
+  if (store(SHOPPING_KEY, [...list, ...fresh.map((text) => ({ text, done: false }))])) {
+    renderShoppingList();
+    announce(fresh.length ? `Added ${fresh.length} ingredients to your shopping list.` : "These ingredients are already on your list.");
+  }
+}
+
+function updateShoppingList(change) {
+  store(SHOPPING_KEY, change(load(SHOPPING_KEY)));
+  renderShoppingList();
+}
+
+function renderShoppingList() {
+  const list = load(SHOPPING_KEY);
+  shoppingSection.classList.toggle("hidden", list.length === 0);
+  shoppingItems.replaceChildren(
+    ...list.map((item, index) => {
+      const row = document.createElement("li");
+      const label = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = item.done;
+      box.addEventListener("change", () =>
+        updateShoppingList((items) => items.map((entry, i) => (i === index ? { ...entry, done: box.checked } : entry))),
+      );
+      const text = document.createElement("span");
+      text.textContent = item.text;
+      label.append(box, text);
+      row.append(label);
+      return row;
+    }),
+  );
+  const toBuy = list.filter((item) => !item.done).map((item) => `☐ ${item.text}`);
+  shoppingWhatsapp.href = whatsappLink(`*Shopping list*\n${toBuy.join("\n")}`);
+}
+
 async function copyRecipe() {
   try {
     await navigator.clipboard.writeText(recipeElement.innerText.trim());
@@ -169,6 +371,14 @@ async function copyRecipe() {
 }
 
 form.addEventListener("submit", generateRecipe);
+saveButton.addEventListener("click", toggleFavourite);
+shoppingButton.addEventListener("click", addToShoppingList);
+document.querySelector("#shopping_remove_ticked").addEventListener("click", () =>
+  updateShoppingList((items) => items.filter((item) => !item.done)),
+);
+document.querySelector("#shopping_clear").addEventListener("click", () => {
+  if (confirm("Clear the whole shopping list?")) updateShoppingList(() => []);
+});
 copyButton.addEventListener("click", copyRecipe);
 printButton.addEventListener("click", () => window.print());
 for (const example of document.querySelectorAll(".example")) {
@@ -177,3 +387,6 @@ for (const example of document.querySelectorAll(".example")) {
     form.requestSubmit();
   });
 }
+
+renderFavourites();
+renderShoppingList();
